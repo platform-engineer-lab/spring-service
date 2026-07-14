@@ -1,4 +1,5 @@
-FROM maven:3.9-eclipse-temurin-21-alpine@sha256:d88e5b38297858f65f97bc7e7964c760ab988fd18ace41589176f1468c49a489 AS build
+# Build on the native runner platform — the jar is architecture-independent.
+FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-21-alpine@sha256:d88e5b38297858f65f97bc7e7964c760ab988fd18ace41589176f1468c49a489 AS build
 WORKDIR /app
 COPY pom.xml .
 RUN mvn dependency:go-offline -q
